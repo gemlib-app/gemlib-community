@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a bug in Gemlib desktop, CLI/MCP, or Web Clipper
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows (x64)
+        - Windows (ARM64)
+        - Web Clipper (Chrome)
+        - Web Clipper (Edge)
+        - CLI / MCP
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Gemlib Version & OS Version
+      placeholder: "e.g., Gemlib 1.0.0 on macOS 15.2 / Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Library (Managed or Linked folder)
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: plugins
+    attributes:
+      label: Third-party plugins check
+      options:
+        - label: I tested with third-party plugins disabled (or have none installed).
